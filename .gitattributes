@@ -1,0 +1,11 @@
+# Preserve the exact bytes used for offline assets and signed build comparisons.
+* -text
+*.webp binary
+*.png binary
+*.mp3 binary
+*.mp4 binary
+*.font binary
+terra/books/** linguist-generated=true
+terra/dossiers/** linguist-generated=true
+terra/search/** linguist-generated=true
+cache/** linguist-vendored=true

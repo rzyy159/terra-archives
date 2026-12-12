@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101316"><title>泰拉编年史 · 明日方舟剧情档案</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<button class="brand" onclick="reset()" aria-label="回到首页"><svg viewBox="0 0 57 50" width="52" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" d="M28.5 2L55 48H2Z"/><path fill="currentColor" d="M13 44l3-2 1-8 3 2 2-8-2-2v-5h3v2h3v-2h4v2h3v-2h3v5l-2 2 2 8 3-2 1 8 4 2H31v-9a3 3 0 00-6 0v9Z"/><path d="M28 21V9l7 3-7 2" stroke="currentColor"/></svg><span>明日方舟<small>ARKNIGHTS</small></span></button>
+<nav id="nav"></nav>
+<div class="tools"><label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="搜索篇章、人物、地点" placeholder="搜索篇章、人物、地点" autocomplete="off"><kbd>/</kbd></label>
+<button class="info" onclick="about()" title="阅读说明与资料来源" aria-label="阅读说明与资料来源" data-icon="info"></button></div>
+</div></header>
+<section class="hero"><div id="picture"></div><div class="grid"></div>
+<div class="wrap cover">
+<div class="over"><b></b> RHODES ISLAND <span>//</span> STORY ARCHIVE</div>
+<h1>泰拉编年史</h1>
+<div class="latin">TERRA CHRONICLES</div>
+<div class="stats" id="stats"></div>
+<div class="slider"><button onclick="banner(-1)" data-icon="left" aria-label="上一张封面"></button><div id="dots"></div><button onclick="banner(1)" data-icon="right" aria-label="下一张封面"></button></div>
+</div></section>
+<div class="controls" id="controls"><div class="wrap filters"><div id="cats"></div><div class="sorts"><button id="filter" onclick="filterBox()"><i data-icon="tune"></i><span>筛选</span></button><button id="sort" onclick="reverseOrder()"></button></div></div></div>
+<main class="wrap">
+<aside><div class="asideInner"><h3><i data-icon="rail"></i>年代索引</h3><div id="years"></div><button class="back" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i data-icon="up"></i>返回顶部</button></div></aside>
+<div class="results"><div id="status" aria-live="polite"></div><div id="list"></div>
+<footer>泰拉编年史　/　非官方剧情整理 <button onclick="about()">资料来源与说明 ↗</button></footer></div>
+</main>
+<dialog id="modal" aria-label="档案窗口"></dialog>
+<script>/*DATA*/</script>
+<script>/*JS*/</script></body></html>

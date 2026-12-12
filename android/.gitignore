@@ -1,0 +1,6 @@
+kit/
+work/
+sign/
+__pycache__/
+*.apk
+*.idsig

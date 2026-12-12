@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物关系速查 · 泰拉档案馆</title>
+<link rel="icon" href="terra/seal.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--blue:#78dcff;--ink:#e9eef1;--line:#34404c;--sub:#aab8c5;--panel:#181f26}
+body{margin:0;color:var(--ink);background:#10151b;font:15px/1.75 "Microsoft YaHei UI","PingFang SC",sans-serif}
+header,main,footer{max-width:1380px;margin:auto;padding:0 4vw}
+header{padding-top:26px;padding-bottom:20px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+header img{width:46px}header h1{font-size:24px;letter-spacing:.12em;margin:0}
+small,.eyebrow{display:block;font:12px/1.7 Consolas,monospace;color:var(--blue);letter-spacing:.12em}
+header nav{margin-left:auto;display:flex;gap:22px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;padding:0;border:0;background:transparent;text-align:left}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+main{display:grid;grid-template-columns:minmax(270px,26%) minmax(0,1fr);gap:3.5vw;margin-top:30px}
+aside{position:sticky;top:18px;align-self:start;min-width:0;background:var(--panel);border-top:2px solid var(--blue)}
+.controls{padding:16px}
+input{display:block;width:100%;padding:9px 12px;background:#111820;border:1px solid #496171;outline:none}
+.options{display:flex;gap:5px;margin-top:13px;flex-wrap:wrap}
+.options button{font-size:13px;padding:4px 12px;background:#27303c;color:#bdcdd9}
+.options button.on,.open{background:var(--blue);color:#071c25}
+#count{display:block;margin-top:12px;font-size:13px;color:var(--sub)}
+#names{max-height:calc(100vh - 236px);overflow:auto;scrollbar-color:#486174 #141d25}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #2a343e;width:100%;min-width:0}
+.row:hover,.tie:hover{background:#273846}
+.row.active{background:#263845;box-shadow:inset 3px 0 var(--blue)}
+.row b{font-weight:600}.row>span:nth-child(2){flex:1;overflow:hidden}
+.caption{display:block;color:var(--sub);font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.tile{flex:none;display:block;position:relative;overflow:hidden;width:48px;height:48px;background:#303c47}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .figure{position:absolute;left:50%;top:-10%;width:260%;height:auto;transform:translateX(-50%)}
+#detail{min-width:0}
+.face{display:flex;align-items:center;gap:25px;padding:22px 25px;background:linear-gradient(112deg,#354653,#1c2834 68%,#17202a);border-left:4px solid #91ddf9}
+.face .tile{width:138px;height:155px;background:#263744}
+.face .figure{width:230%;top:-6%}
+.face>div{min-width:0;overflow-wrap:anywhere}
+h2{font-size:clamp(24px,3.2vw,42px);line-height:1.24;margin:6px 0;letter-spacing:.09em}
+.sub{font-size:13px;color:#b8c8d5}
+.open{display:inline-block;margin-top:16px;padding:6px 17px;font-size:14px;font-weight:600}
+h3{display:flex;align-items:center;gap:12px;font-size:18px;margin:29px 0 12px;letter-spacing:.04em}
+h3:after{content:"";flex:1;height:1px;background:var(--line)}
+.intro{line-height:2;color:#ced9e1;max-width:58em}
+.intro p{margin:.8em 0}
+.ties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tie{display:flex;background:#1c242d;align-items:center;gap:13px;padding:15px;min-height:88px;border:1px solid #2b3541}
+.tie>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.tie b{color:#e3f5fd;font-size:16px}
+.tie em{font-size:13px;display:block;color:#becdd9;font-style:normal}
+.arrow{color:var(--blue)}
+details{margin:16px 0;background:var(--panel);padding:10px 14px}
+summary{cursor:pointer;color:var(--blue);font-size:14px;padding:6px}
+.links{display:grid;gap:7px;margin:8px 0}
+.links a{display:flex;align-items:baseline;gap:14px;font-size:14px;background:#1a242d;padding:11px 14px}
+.links a span{color:#c5d1da;flex:1}
+footer{padding-top:40px;padding-bottom:40px;color:#91a3b0;font-size:13px}
+#back{color:var(--blue);margin:0 0 15px}
+#back[hidden]{display:none}
+#empty{padding:8px 15px 18px;color:var(--sub)}
+@media(max-width:900px){.ties{grid-template-columns:1fr}.face{gap:15px;padding:15px}.face .tile{width:110px;height:136px}}
+@media(max-width:730px){header{gap:10px;flex-wrap:wrap;padding-top:15px;padding-bottom:12px}header img{width:32px}header h1{font-size:20px}header nav{margin:0;gap:16px;width:100%;font-size:13px}main{display:block;margin-top:13px}aside{position:static;margin-bottom:18px}.controls{padding:12px}#names{display:flex;overflow-x:auto;max-height:none;padding:0 0 8px}.row{width:144px;flex:none;padding:8px;gap:8px}.row .tile{width:38px;height:38px}.row .arrow{display:none}.face .tile{width:88px;height:112px}.face{padding:12px}.links a{flex-wrap:wrap;gap:3px}.links a span{flex-basis:100%}.options button{padding:4px 9px}.tile{width:44px;height:44px}.tie{padding:11px}.intro{font-size:15px}#detail{scroll-margin-top:12px}small{letter-spacing:.03em}}
+</style>
+</head>
+<body>
+<header><img src="terra/seal.svg" alt=""><div><small>TERRA ARCHIVES　 /　 PEOPLE</small><h1>人物关系速查</h1></div>
+<nav><a href="terra/index.html">返回时间轴　↗</a><a href="逐篇验收清单.html">逐篇清单　↗</a><a href="terra/read.html?id=75&page=cast">人物资料库　↗</a></nav>
+</header>
+<main>
+<aside><div class="controls"><input id="q" type="search" placeholder="姓名、别名、阵营或篇章" aria-label="检索人物"><div class="options"><button data-mode="featured" class="on">有关系</button><button data-mode="all">全库</button><button data-mode="npc">其他人物</button><button data-mode="op">干员</button></div><span id="count"></span></div><div id="names"></div></aside>
+<section id="detail" aria-live="polite"></section>
+</main>
+<footer>资料涉及后续剧情。关系依据收录的剧情与档案整理，未覆盖所有相识人物。分支经历需结合所属结局阅读。部分头像采用剧情立绘或关联场景。<br>个人离线阅读　 /　 2.2.0　 ·　 剧情与美术归原权利人所有。</footer>
+<script src="terra/directory.js"></script>
+<script src="terra/portraits.js"></script>
+<script src="terra/profiles.js"></script>
+<script src="terra/retelling.js"></script>
+<script src="terra/recap.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const byName=new Map(),incoming=new Map(),sections=new Map(),stack=[];
+PEOPLE.forEach((p,i)=>{p.i=i;for(const n of [p.name,...p.aliases])byName.set(n,p);incoming.set(i,[]);sections.set(i,[])});
+PEOPLE.forEach(p=>byName.set(p.name,p));
+for(const p of PEOPLE)for(const link of p.relations){
+ const dest=byName.get(link.name);
+ if(dest)incoming.get(dest.i).push([p,link.text]);
+}
+for(const [id,rows]of Object.entries({...LONGFORM,75:RECAP}))rows.forEach((r,j)=>{
+ const cast=new Set(r.cast.map(n=>byName.get(n)).filter(Boolean));
+ for(const p of cast)sections.get(p.i).push([id,j,r.title])
+});
+for(const p of PEOPLE)p.keywords=[p.name,...p.aliases,p.origin,p.group,p.role,...p.appear.map(a=>VOLUMES[a[0]].name),...sections.get(p.i).map(a=>VOLUMES[a[0]].name)].join(' ').toLowerCase();
+let mode='featured',current=byName.get('特雷西斯');
+function photo(p){
+ let figure=!p.avatar&&p.fig!=null,src=p.avatar||(figure?'actors/'+FIGURES[p.fig][0]+'.webp':VOLUMES[p.appear[0]?.[0]??75].art);
+ return '<span class="tile"><img alt="" loading="lazy" class="'+(figure?'figure':'')+'" src="terra/'+esc(src)+'"></span>'
+}
+function renderList(){
+ let q=$('q').value.trim().toLowerCase();
+ let list=PEOPLE.filter(p=>(mode==='all'||mode==='featured'&&p.relations.length||mode==='npc'&&!p.isOperator||mode==='op'&&p.isOperator)&&p.keywords.includes(q));
+ if(q)list.sort((a,b)=>Number(![a.name,...a.aliases].some(s=>s.toLowerCase()===q))-Number(![b.name,...b.aliases].some(s=>s.toLowerCase()===q)));
+ $('count').textContent=list.length+' 人　/　'+(q?'检索结果':'含剧情剧透');
+ $('names').innerHTML=list.map(p=>'<button data-id="'+p.i+'" class="row'+(p===current?' active':'')+'">'+photo(p)+'<span><b>'+esc(p.name)+'</b><span class="caption">'+esc(p.group)+'</span></span><span class="arrow">›</span></button>').join('')||'<div id="empty">未找到相关人物。</div>';
+ $('names').scrollTo(0,0)
+}
+function tie(p,t){return '<button class="tie" data-id="'+p.i+'">'+photo(p)+'<span><b>'+esc(p.name)+'</b><em>'+esc(t)+'</em></span><span class="arrow">›</span></button>'}
+function detail(){
+ const p=current,from=incoming.get(p.i),refs=sections.get(p.i);
+ const seen=new Set(p.relations.map(r=>byName.get(r.name)));
+ const others=from.filter(([a])=>!seen.has(a));
+ const id=p.appear[0]?.[0]??refs[0]?.[0]??75;
+ const link='terra/read.html?id='+id+'&amp;person='+encodeURIComponent(p.name);
+ const rows=p.relations.map(r=>tie(byName.get(r.name),r.text)).join('');
+ const also=others.map(([a,t])=>tie(a,'其档案中提到'+p.name+' · '+t)).join('');
+ const bio=p.bio.filter(t=>t!==p.role).map(t=>'<p>'+esc(t)+'</p>').join('');
+ const nav=refs.map(([i,j,t])=>'<a href="terra/read.html?id='+i+'&amp;page=recap&amp;section='+j+'">'+esc(VOLUMES[i].name)+'<span>'+esc(t)+'</span>↗</a>').join('');
+ const raw=p.appear.map(([i,s,l])=>'<a href="terra/read.html?id='+i+'&amp;s='+s+'&amp;l='+l+'&amp;mode=novel">'+esc(VOLUMES[i].name)+'<span>'+esc(p.roles[i]||VOLUMES[i].year)+'</span>↗</a>').join('');
+ $('detail').innerHTML=(stack.length?'<button id="back">‹　回到'+esc(stack.at(-1).name)+'</button>':'')+
+ '<div class="face">'+photo(p)+'<div><small>'+(p.isOperator?'OPERATOR':'CHARACTER')+'　 /　'+esc(p.group)+'</small><h2>'+esc(p.name)+'</h2><div>'+esc(p.role)+'</div><div class="sub">'+esc([p.race,p.origin,...p.aliases].filter(Boolean).join('　·　'))+'</div><a class="open" href="'+link+'">打开完整档案　↗</a></div></div>'+
+ (rows?'<h3>人物关系</h3><div class="ties">'+rows+'</div>':'')+
+ (also?'<details '+(!rows?'open':'')+'><summary>哪些人提到了'+esc(p.name)+'　·　'+others.length+'</summary><div class="ties">'+also+'</div></details>':'')+
+ (bio?'<h3>人物生平</h3><div class="intro">'+bio+'</div>':'')+
+ (nav?'<h3>相关回顾　'+refs.length+'</h3><div class="links">'+nav+'</div>':'')+
+ (raw?'<details '+(!nav?'open':'')+'><summary>关联原文　·　'+p.appear.length+' 篇</summary><div class="links">'+raw+'</div></details>':'');
+ document.querySelectorAll('.row').forEach(r=>r.classList.toggle('active',+r.dataset.id===p.i));
+}
+$('q').oninput=()=>{if(mode==='featured'&&$('q').value){mode='all';document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===mode))}renderList()};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mode){mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));renderList();return}
+ if(b.id==='back')current=stack.pop();
+ else if(b.dataset.id!=null){const next=PEOPLE[+b.dataset.id];if(next!==current){stack.push(current);current=next}}
+ else return;
+ detail();$('detail').scrollIntoView({block:'start'})
+});
+renderList();detail()
+</script>
+</body>
+</html>
