@@ -4,6 +4,17 @@
 
 按时间轴阅读《明日方舟》主线、活动、故事集和集成战略分支。支持逐句演出、小说阅读、剧情回顾、人物资料、密录、模组、补充档案和全文检索。包含后续剧情剧透。
 
+## 安装包
+
+登录拥有此私有仓库访问权限的账号，打开 [2.3.0 版本下载页](https://github.com/rzyy159/terra-archives/releases/tag/v2.3.0)。在 Assets 里按设备下载一个附件即可。
+
+| 设备 | 附件 | 打开方式 |
+| --- | --- | --- |
+| Android 7 或更高版本 | [Android.apk](https://github.com/rzyy159/terra-archives/releases/download/v2.3.0/Terra-Archives-2.3.0-Android.apk) | 直接安装。已有旧版时请覆盖安装，勿先卸载 |
+| 电脑 | [Windows.zip](https://github.com/rzyy159/terra-archives/releases/download/v2.3.0/Terra-Archives-2.3.0-Windows.zip) | 完整解压后双击「打开时间轴.html」 |
+
+两个附件与[本地校验表](典藏版-SHA256.txt)中同扩展名的文件内容一致，下载名改为英文。页面上另有 GitHub 自动生成的源码压缩包。
+
 ## 在电脑上打开
 
 完整克隆仓库，或在 GitHub 选择 **Code → Download ZIP** 并解压。双击 [打开时间轴.html](打开时间轴.html) 或 [terra/index.html](terra/index.html)。可使用 Edge 或 Chrome 打开本地文件，无需启动服务器。GitHub 的文件预览只显示源码。
@@ -36,7 +47,7 @@ python android/build.py
 python tools/check_release.py
 ```
 
-Android 工具链首次准备需要联网。参见 [Android 构建说明](android/README.md)。私钥和签名口令只保留在原设备，另请妥善离线备份整个 `android/sign/`。换机后若要覆盖安装原应用，应先安全恢复原签名资料。新生成的签名无法覆盖原版。仓库不保存 APK、桌面 ZIP 或签名材料，历史验收文档里的安装包链接指向本地构建产物。
+Android 工具链首次准备需要联网。参见 [Android 构建说明](android/README.md)。私钥和签名口令只保留在原设备，另请妥善离线备份整个 `android/sign/`。换机后若要覆盖安装原应用，应先安全恢复原签名资料。新生成的签名无法覆盖原版。APK 与桌面 ZIP 作为 Release 附件单独保存，历史验收文档中的相对路径指向本地构建产物。
 
 ## 维护与检查
 
